@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /uygulama.html
+Disallow: /assets/
 
 Sitemap: https://medyaparkadana.com/sitemap.xml
