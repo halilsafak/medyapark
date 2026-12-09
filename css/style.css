@@ -282,3 +282,13 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
 .mp-pin span{display:block;width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .leaflet-popup-content{font-family:inherit;font-size:13.5px}
 .leaflet-popup-content a{color:var(--red);font-weight:600;text-decoration:none}
+.map-div{height:420px}
+@media(max-width:700px){.map-div{height:320px}}
+.map-filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 22px}
+.map-filters button{border:1.5px solid #e3e6ea;background:#fff;color:#2a3138;font:600 13.5px/1 Inter,system-ui,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+.map-filters button:hover{border-color:var(--red);color:var(--red)}
+.map-filters button.on{background:var(--red);border-color:var(--red);color:#fff}
+.leaflet-popup-content{font:500 13.5px/1.5 Inter,system-ui,sans-serif}
+.leaflet-popup-content b{font-weight:700}
+.leaflet-popup-content a{color:var(--red);font-weight:600;text-decoration:none}
+.kat-btn{margin:-4px auto 30px;text-align:center}

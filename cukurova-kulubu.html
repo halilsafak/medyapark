@@ -105,6 +105,7 @@
       <a href="duvar-reklam-alanlari.html">Duvar Reklam Alanları</a>
         </div>
       </div>
+      <a href="harita.html">Haritada Gör</a>
       <a href="hizmetler.html">Hizmetler</a>
       <a href="hakkimizda.html">Hakkımızda</a>
       <a href="iletisim.html">İletişim</a>
@@ -132,7 +133,7 @@
   <div class="container">
     <div class="sec-head"><span class="kicker">Reklam Alanları</span><h2>Ölçüler, Özellikler ve Kiralama Bedelleri</h2>
     <p>2026 dönemi liste fiyatlarıdır; güncel müsaitlik ve kampanyalı dönem fiyatları için bize ulaşın.</p></div>
-<div class="unit">
+<p class="kat-btn"><a class="btn btn-dark" href="kataloglar/medyapark-cukurova-kulubu-2026.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg> Çukurova Kulübü 2026 Kataloğu — PDF İndir</a></p><div class="unit">
   <div class="photo"><img src="img/cukurova-led.jpg" alt="Çukurova Kulübü ana girişinde dijital raket LED ekran" loading="lazy" width="1500" height="960"></div>
   <div>
     <span class="sub">Ana giriş kapısı</span>
@@ -158,13 +159,26 @@
 </div>
   </div>
 </section>
-<section class="section soft">
+<section class="section soft" id="konum">
   <div class="container">
     <div class="sec-head"><span class="kicker">Konum</span><h2>Çukurova Kulübü Nerede?</h2><p>1950'den beri hizmet veren Çukurova Kulübü tesisinin konumunu haritada inceleyebilirsiniz.</p></div>
-    <div class="map-box">
-      <iframe src="https://www.google.com/maps?q=%C3%87ukurova%20Kul%C3%BCb%C3%BC%2C%20Adana&output=embed&hl=tr" title="Çukurova Kulübü Nerede? — harita" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-    <p class="map-actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%C3%87ukurova%20Kul%C3%BCb%C3%BC%2C%20Adana" target="_blank" rel="noopener">Google Haritalar&#39;da aç ↗</a></p>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <div id="konum-map" class="map-box map-div" aria-label="Çukurova Kulübü Nerede? haritası"></div>
+    <p class="map-actions"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=36.9954032%2C35.3231048" target="_blank" rel="noopener">Google Haritalar&#39;da aç ↗</a></p>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script>
+    (function(){
+      if(typeof L==='undefined'){document.getElementById('konum').style.display='none';return;}
+      var pts=[[36.9954032, 35.3231048, "<b>Çukurova Kulübü</b>"]];
+      var map=L.map('konum-map',{scrollWheelZoom:false});
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap katkıda bulunanlar'}).addTo(map);
+      var ic=L.divIcon({className:'mp-pin',html:'<span></span>',iconSize:[26,26],iconAnchor:[13,24],popupAnchor:[0,-22]});
+      var g=L.featureGroup();
+      pts.forEach(function(p){L.marker([p[0],p[1]],{icon:ic}).bindPopup(p[2]).addTo(g);});
+      g.addTo(map);
+      map.setView([36.9954032,35.3231048],16);
+    })();
+    </script>
   </div>
 </section>
 <section class="cta-band">
@@ -196,6 +210,7 @@
         <a href="hakkimizda.html">Hakkımızda</a>
         <a href="hizmetler.html">Hizmetlerimiz</a>
         <a href="reklam-alanlari.html">Reklam Alanları</a>
+        <a href="harita.html">Haritada Gör</a>
         <a href="iletisim.html">İletişim</a>
       </div>
       <div>

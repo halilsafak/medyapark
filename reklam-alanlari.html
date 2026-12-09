@@ -93,6 +93,7 @@
       <a href="duvar-reklam-alanlari.html">Duvar Reklam Alanları</a>
         </div>
       </div>
+      <a href="harita.html">Haritada Gör</a>
       <a href="hizmetler.html">Hizmetler</a>
       <a href="hakkimizda.html">Hakkımızda</a>
       <a href="iletisim.html">İletişim</a>
@@ -157,13 +158,14 @@
     (function(){
       if(typeof L==='undefined'){document.getElementById('harita').style.display='none';return;}
       var pts=[
-        [37.015902,35.249627,"M1 Adana AVM","m1-adana-avm.html"],
-        [37.06333,35.375,"Yeni Adana Stadyumu","adana-stadyumu.html"],
-        [36.99385,35.30741,"Esas 01 Burda AVM","esas-01-burda-avm.html"],
-        [36.9861,35.3353,"Akıllı Duraklar — kent merkezi, 10 nokta","akilli-duraklar.html"],
-        [36.99,35.545,"Adana Hacı Sabancı OSB","adana-osb.html"],
-        [36.9935,35.345,"Duvar Reklam Alanları — kent geneli 11 lokasyon","duvar-reklam-alanlari.html"],
-        [37.005,35.3,"Homeboard Network — kent geneli 20 site","homeboard.html"]
+        [37.0173899,35.2452037,"M1 Adana AVM","m1-adana-avm.html"],
+        [37.0634395,35.3776220,"Yeni Adana Stadyumu","adana-stadyumu.html"],
+        [36.9945330,35.3056380,"Esas 01 Burda AVM","esas-01-burda-avm.html"],
+        [37.0482240,35.2946400,"Akıllı Duraklar — kent merkezi, 10 nokta","akilli-duraklar.html"],
+        [36.9736754,35.5941908,"Adana Hacı Sabancı OSB","adana-osb.html"],
+        [36.9954032,35.3231048,"Çukurova Kulübü","cukurova-kulubu.html"],
+        [37.0036840,35.3122840,"Duvar Reklam Alanları — kent geneli 11 lokasyon","duvar-reklam-alanlari.html"],
+        [37.0112244,35.2648400,"Homeboard Network — kent geneli 20 site","homeboard.html"]
       ];
       var map=L.map('mecra-map',{scrollWheelZoom:false});
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap katkıda bulunanlar'}).addTo(map);
@@ -209,6 +211,7 @@
         <a href="hakkimizda.html">Hakkımızda</a>
         <a href="hizmetler.html">Hizmetlerimiz</a>
         <a href="reklam-alanlari.html">Reklam Alanları</a>
+        <a href="harita.html">Haritada Gör</a>
         <a href="iletisim.html">İletişim</a>
       </div>
       <div>
