@@ -3491,6 +3491,23 @@ async function noteSave(){ await api('note_save',{id:+gv('nid'),konu:gv('nk'),il
 async function noteDel(id){ if(await mpConfirm('Not silinsin mi?','Notu Sil')){ await api('note_delete&id='+id); renderSection(); } }
 
 /* ---------- AYARLAR ---------- */
+/* Kurumsal sitedeki mecra kartlarının tema renkleri — anahtarlar statik sitedeki data-mecra değerleridir */
+const KART_MECRALAR=[
+ ['m1-adana-avm','M1 Adana AVM','#8f1d25'],
+ ['adana-stadyumu','Yeni Adana Stadyumu','#1d3f7a'],
+ ['akilli-duraklar','Akıllı Duraklar','#0e5f58'],
+ ['esas-01-burda-avm','Esas 01 Burda AVM','#8a6612'],
+ ['adana-osb','Adana OSB (AOSB)','#3a4859'],
+ ['cukurova-kulubu','Çukurova Kulübü','#92491a'],
+ ['homeboard','Homeboard Network','#1f5e3c'],
+ ['duvar-reklam-alanlari','Duvar Reklam Alanları','#41307c']];
+async function saveKartRenk(reset){
+  let v=null;
+  if(!reset){ v={}; KART_MECRALAR.forEach(m=>{ const el=document.getElementById('kr-'+m[0]); if(el)v[m[0]]=el.value; }); }
+  await api('settings_save',{kartRenkleri:v});
+  if(reset)renderSection();
+  toast(reset?'Kart renkleri varsayılana döndü.':'Kart renkleri kaydedildi. Sitede Ctrl+F5 ile görünür.');
+}
 async function ayarlar(c){
   const [st,pg,mc]=await Promise.all([api('settings_get'),api('pages_list'),api('mecra_list')]);
   ui._settings=st; ui._pages=pg; ui._mecralar=mc; ftrInit(st); mnuInit(st);
@@ -3535,6 +3552,16 @@ async function ayarlar(c){
         <button class="btn btn-ghost btn-sm imgf-x" onclick="imgSil('gBant')">✕</button></div>
       <p class="muted" style="font-size:11.5px;margin:4px 0 0">Boşsa her mecranın kendi tanıtım/kart görseli kullanılır.</p></div>
     <button class="btn btn-primary btn-sm" onclick="saveGorunum()">Kaydet</button></div>
+
+  <div class="sec-card"><h3 style="margin:0 0 6px;font-size:16px">Mecra Kart Renkleri (Kurumsal Site)</h3>
+    <p class="muted" style="font-size:12.5px;margin:0 0 12px">Kurumsal sitedeki (ana sayfa ve Reklam Alanları) mecra kartlarının tema rengini belirler: fotoğraf üzerindeki degrade, ışıma ve buton bandı bu renkten türetilir. Kaydettikten sonra sitede Ctrl+F5 ile görünür.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px">
+      ${KART_MECRALAR.map(m=>`<label style="display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--c-line);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer">${esc(m[1])}
+        <input type="color" id="kr-${m[0]}" value="${esc(((st.kartRenkleri||{})[m[0]])||m[2])}" style="width:46px;height:32px;border:1px solid var(--c-line);border-radius:8px;background:#fff;padding:2px;flex:0 0 auto"></label>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-primary btn-sm" onclick="saveKartRenk()">Kaydet</button>
+      <button class="btn btn-ghost btn-sm" onclick="saveKartRenk(true)">Varsayılana dön</button></div></div>
 
   <div class="sec-card"><h3 style="margin:0 0 12px;font-size:16px">Panel Görünümü</h3>
     <p class="muted" style="font-size:12.5px;margin:0 0 12px">Yalnızca bu yönetim panelini etkiler; siteye dokunmaz.</p>
